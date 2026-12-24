@@ -2,6 +2,30 @@
 
 MATLAB and ROS 2 modules for mobile robot sensor bringup, discrete odometry, IMU heading evaluation, polar motion control, 2D LiDAR mapping/following, and ArUco landmark localization on a differential-drive TurtleBot3 platform.
 
+*ME 425 Mobile Robotics course team project.*
+
+## Demos
+
+| Robot train (1.75×) | ArUco landmark mapping (~10×) |
+|---|---|
+| <img src="media/turtlebot-following.gif" width="360"> | <img src="media/aruco-mapping.gif" width="420"> |
+| One TurtleBot3 follows another using LiDAR range/bearing control | Teleoperated run, wheel odometry + ArUco detections |
+
+| Time-to-collision stop (1.5×) | Camera-based lane keeping (1.5×) |
+|---|---|
+| <img src="media/turtlebot-visual-approach.gif" width="420"> | <img src="media/turtlebot-lane-following.gif" width="300"> |
+| Stops before the target (v = 0.15 m/s, n = 10) | Best run: v = 0.10 m/s, kα = 1 |
+
+*Code for the time-to-collision and lane keeping demos is not included in this repository.*
+
+<img src="media/aruco-map-final.png" width="700">
+
+## Measured Results
+
+- **Camera calibration:** 0.70 px mean reprojection error over 18 images.
+- **ArUco ranging (0.5–1.5 m):** forward bias under 1 cm; lateral bias up to 3.2 cm at 1.5 m.
+- **Following:** settled at 0.40–0.42 m once the target stopped (0.40 m setpoint).
+
 ## Repository Structure
 
 - **`sensor_bringup/`**
